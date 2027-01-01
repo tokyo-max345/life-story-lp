@@ -63,6 +63,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<script>
+  // 別ページから /#cta などで開いた時は滑らかに動かさず直接移す。
+  // 読み込み中の滑らかな移動は Lenis / ScrollTrigger の初期化と重なると途中で止まる（信長005同種: scrollY=4616 で停止）
+  (function () {
+    var id = location.hash.slice(1), root = document.documentElement, moved = false;
+    if (!id) return;
+    root.classList.add("hash-entry");
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) {
+      addEventListener(t, function () { moved = true; }, { once: true, passive: true });
+    });
+    function fit() {
+      var el = moved ? null : document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    addEventListener("load", function () {
+      fit();
+      setTimeout(function () { fit(); root.classList.remove("hash-entry"); }, 600);
+    });
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ML99F8QBK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -89,6 +109,7 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  html.hash-entry { scroll-behavior: auto; }
   body {
     background: var(--paper);
     color: var(--ink);
@@ -805,7 +826,7 @@
     </div>
     <div class="plan-upgrade reveal">
       <p><strong>SESSION の料金は、本制作へ進む場合に制作費へ全額充当。</strong>「話してみる」が無駄になりません。あなたの物語を、まず言葉にするところから始まります。</p>
-      <p class="note" style="margin-top:0.6rem;">※ 表示価格はすべて税込です。<br>※ 立ち上げ期は、事例掲載・お客様の声へのご協力を条件としたモニター価格をご用意します（掲載時はモニター条件である旨を明示します）。<br>※ 納品スケジュール：LIFE STORY SESSION は撮影後から1ヶ月以内。LIFE STORY と LIFE STORY DOCUMENTARY は撮影開始からとなり、企画内容により変動します。記載の納期はいずれも目安です。</p>
+      <p class="note" style="margin-top:0.6rem;">※ 表示価格はすべて税込です。<br>※ 立ち上げ期は、事例掲載・お客様の声へのご協力を条件としたモニター価格をご用意します（掲載時はモニター条件である旨を明示します）。<br>※ 納品スケジュール：LIFE STORY SESSION は撮影後から1ヶ月以内。LIFE STORY は撮影開始から約2〜3ヶ月、LIFE STORY DOCUMENTARY は撮影開始から約3〜4ヶ月で、企画内容により変動します。記載の納期はいずれも目安です。</p>
     </div>
   </div>
 </section>
